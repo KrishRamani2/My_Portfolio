@@ -15,7 +15,7 @@ const Stats = () => {
       text: "Projects Completed",
     },
     {
-      num: leetcodeSolved  || 357,
+      num: leetcodeSolved  || 801,
       text: "DSA Questions Solved",
     },
     {
