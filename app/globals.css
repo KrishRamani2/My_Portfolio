@@ -3,24 +3,153 @@
 @tailwind utilities;
 
 @layer base {
-    body{
-        @apply font-primary bg-primary text-white leading-loose;
-    }
-    .h1{
-        @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold
-    }
-    .h2{
-        @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold
-    }
-    .h3{
-        @apply text-[20px] xl:text-[24px] leading-[1.1] font-semibold
-    }
-    .text-outline{
-        -webkit-text-stroke: 1px #ffffff;
-    }
-    .text-outline-hover{
-        -webkit-text-stroke: 1px #00ff99;
-    }
+  :root {
+    color-scheme: dark;
+    --background: 5 8 15;
+    --surface: 10 18 34;
+    --card: 12 22 41;
+    --foreground: 234 240 252;
+    --muted: 139 154 184;
+    --border: 26 39 64;
+    --accent: 62 139 255;
+    --accent-bright: 143 186 255;
+    --accent-hover: 93 157 255;
+    --accent-foreground: 5 8 15;
+    --signal: 255 178 36;
+    --signal-foreground: 26 18 0;
+  }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.9);
+    color: rgb(var(--accent-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border));
+    border: 2px solid rgb(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent) / 0.6);
+  }
 }
 
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap px-6 text-sm font-medium transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-solid {
+    @apply bg-accent text-accent-foreground hover:bg-accent-hover;
+  }
+  .btn-outline {
+    @apply border border-border bg-transparent text-foreground hover:border-accent hover:text-accent-bright;
+  }
+
+  .link-line {
+    @apply relative inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-300 hover:text-accent-bright;
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    opacity: 0.45;
+    transform: scaleX(0.4);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+  }
+  .link-line:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .field {
+    @apply w-full border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors duration-300 placeholder:text-muted/60 focus:border-accent focus:outline-none;
+  }
+  .field-label {
+    @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-muted;
+  }
+  .tag {
+    @apply inline-flex items-center border border-border px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-muted;
+  }
+}
+
+@layer utilities {
+  .bg-blueprint {
+    background-image:
+      linear-gradient(rgb(var(--foreground) / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--foreground) / 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(ellipse 80% 55% at 72% 0%, rgb(var(--accent) / 0.16), transparent 65%),
+      radial-gradient(ellipse 40% 35% at 0% 100%, rgb(var(--signal) / 0.04), transparent 70%);
+  }
+
+  .contact-glow {
+    background: radial-gradient(ellipse 60% 50% at 85% 15%, rgb(var(--accent) / 0.1), transparent 70%);
+  }
+
+  .fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  }
+
+  .fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(var(--foreground) / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
